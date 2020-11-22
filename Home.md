@@ -13,5 +13,45 @@ interval(1000).subscribe(counter => {
 ```
 
 On peut aussi créer des Observable custom.
+```
+    const customIntervalObserver = new Observable((observer) => {
+      let count = 0;
+      setInterval(() => {
+        observer.next(count);
+        if (count === 3) {
+          observer.error(new Error('Observer error: count is equals to 3!'));
+        }
+        if (count === 4) {
+          // this will never happen in this case as counter throw an error when it is 3
+          observer.complete();
+        }
+        count++;
+      }, 1100);
+    });
 
+    this.secondObsSubscription = customIntervalObserver.subscribe(count => {
+      console.log('second obs: ' + count);
+    }, error => {
+    console.log(error);
+    alert(error.message);
+    }, () => {
+      console.log('observer completed!');
+    });
+```
 Operator: les operateurs sont les map et les filtres qui peuvent être utilisés pour manipuler les données observées avant leur traitement.
+
+    customIntervalObserver.pipe(
+      filter( data => {
+        return data > 0; // filter  positive numbers
+      }),
+      map((data: number) => {
+      return 'Rounded ' + (data + 1); // add one to the current number
+    }))
+    .subscribe(count => {
+      console.log('second obs: ' + count);
+    }, error => {
+    console.log(error);
+    alert(error.message);
+    }, () => {
+      console.log('observer completed!');
+    });
