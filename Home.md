@@ -11,3 +11,7 @@ interval(1000).subscribe(counter => {
       console.log(counter);
 });
 ```
+
+On peut aussi créer des Observable custom.
+
+Operator: les operateurs sont les map et les filtres qui peuvent être utilisés pour manipuler les données observées avant leur traitement.
