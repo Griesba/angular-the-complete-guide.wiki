@@ -55,3 +55,5 @@ Operator: les operateurs sont les map et les filtres qui peuvent être utilisés
     }, () => {
       console.log('observer completed!');
     });
+
+Use subject instead of EventEmiter but not when you are using @Output. Subject is a better EventEmitter
