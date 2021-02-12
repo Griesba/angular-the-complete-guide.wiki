@@ -57,3 +57,7 @@ Operator: les operateurs sont les map et les filtres qui peuvent être utilisés
     });
 
 Use subject instead of EventEmiter but not when you are using @Output. Subject is a better EventEmitter
+
+Just-In-Time vs Ahead-Of-Time Compilation
+With the JIT (Just-In-Time) the compilation is done in the browser. It is possible to see angular source code in the browser while you are debugging. But the is heavy for the final application size and the compilation time can be longer if the application is larger.
+With AOT (Ahead-Of-Time) the compilation, convert typescript to javascript, is done before it is sent to the browser. The final size is small.
