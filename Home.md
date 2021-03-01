@@ -65,4 +65,4 @@ JIT is done with: ng serve
 AOT is done with: ng build --prod
 
 ###NgRx
-manage complex state in large application.
+manage complex application state in large application.
