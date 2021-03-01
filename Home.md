@@ -63,3 +63,6 @@ With the JIT (Just-In-Time) the compilation is done in the browser. It is possib
 With AOT (Ahead-Of-Time) the compilation, convert typescript to javascript, is done before it is sent to the browser. The final size is small.
 JIT is done with: ng serve
 AOT is done with: ng build --prod
+
+###NgRx
+manage complex state in large application.
